@@ -1,0 +1,633 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02448E0792EB224C154A5025 /* JSONViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B1290AE3D9F4D2330D018F /* JSONViewerApp.swift */; };
+		23FA0BCF16F6955B473F0AA0 /* JSONNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF6B059DC445C8A404E23A22 /* JSONNode.swift */; };
+		2FE9A5523C9AE54C7FA08402 /* TreeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848B1103E6DA80661194B37F /* TreeController.swift */; };
+		42742832259AFA363DBE8701 /* JSONOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F311309F9C9B1DF5C802A7FF /* JSONOutlineView.swift */; };
+		4919B837B848DF08E0213CFF /* JSONCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; };
+		531D26DA9C76693D7E128A47 /* RawTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3403E18E4ECB7AA0BEBE296A /* RawTextView.swift */; };
+		7AC519774262314906C2B283 /* DocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA062F8C71989DFAC32D465C /* DocumentView.swift */; };
+		7B21BDD137152D53642BA8E1 /* JSONWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6132AEB8A99BAFDFC35685C /* JSONWriter.swift */; };
+		85A0C51A8C7EE116F374D52A /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435E77053D08B137E550A1AF /* JSONValue.swift */; };
+		8D0B8674571C72CE13162F3F /* JSONParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFA2D4C9E14D89951934450 /* JSONParserTests.swift */; };
+		AC71BD345E477BD431991D2B /* JSONCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; };
+		ACF220C96280D9BC16FC4E48 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD7B6E4826CF1EAC8050D41B /* Assets.xcassets */; };
+		B35E925F4BB1108764645AE8 /* JSONWriterAndNodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 822C1C8F42D6242F6EF4CD36 /* JSONWriterAndNodeTests.swift */; };
+		B415296D88CF31FC9459DD3C /* JSONParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59EFE8533A4AC3971F394CDD /* JSONParser.swift */; };
+		D7350A8D8B320D30487A3F3B /* JSONCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		E2592AF074335BC29603B35B /* JSONDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F8994222F0357681D3B939 /* JSONDocument.swift */; };
+		F1B51E75FC0ED67623BCE226 /* JSONCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		944BB3FD7568EAA23F1FD9F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3337EE4A589AD154C22DAF0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E3476D10F066142F37BFC9C;
+			remoteInfo = JSONCore;
+		};
+		AFAA82464E9E196180CB2602 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3337EE4A589AD154C22DAF0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E3476D10F066142F37BFC9C;
+			remoteInfo = JSONCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		807B2A1FC80D1BC77E7D1C4D /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				F1B51E75FC0ED67623BCE226 /* JSONCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC9696562919B9DADE9187CB /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				D7350A8D8B320D30487A3F3B /* JSONCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		261D9EEA8DBB9E8FBE235827 /* JSONViewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JSONViewer.entitlements; sourceTree = "<group>"; };
+		30A5CE04F729DF9D1929B47A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3403E18E4ECB7AA0BEBE296A /* RawTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RawTextView.swift; sourceTree = "<group>"; };
+		3BFA2D4C9E14D89951934450 /* JSONParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONParserTests.swift; sourceTree = "<group>"; };
+		435E77053D08B137E550A1AF /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		59EFE8533A4AC3971F394CDD /* JSONParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONParser.swift; sourceTree = "<group>"; };
+		61A5F1E334658D6552E02672 /* JSONViewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JSONViewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		717CAEA963E166E7412C7297 /* JSONCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = JSONCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		822C1C8F42D6242F6EF4CD36 /* JSONWriterAndNodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONWriterAndNodeTests.swift; sourceTree = "<group>"; };
+		848B1103E6DA80661194B37F /* TreeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeController.swift; sourceTree = "<group>"; };
+		A6132AEB8A99BAFDFC35685C /* JSONWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONWriter.swift; sourceTree = "<group>"; };
+		BF6B059DC445C8A404E23A22 /* JSONNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONNode.swift; sourceTree = "<group>"; };
+		C4B1290AE3D9F4D2330D018F /* JSONViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONViewerApp.swift; sourceTree = "<group>"; };
+		E3F8994222F0357681D3B939 /* JSONDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONDocument.swift; sourceTree = "<group>"; };
+		F07C22B3815C24547368D24E /* JSONCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JSONCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F311309F9C9B1DF5C802A7FF /* JSONOutlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONOutlineView.swift; sourceTree = "<group>"; };
+		FA062F8C71989DFAC32D465C /* DocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentView.swift; sourceTree = "<group>"; };
+		FD7B6E4826CF1EAC8050D41B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C8C2964832A38F20A770E05E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4919B837B848DF08E0213CFF /* JSONCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBD308C353C0D047C473A393 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC71BD345E477BD431991D2B /* JSONCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		060EF6516EEC5563F270FB8C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				717CAEA963E166E7412C7297 /* JSONCore.framework */,
+				F07C22B3815C24547368D24E /* JSONCoreTests.xctest */,
+				61A5F1E334658D6552E02672 /* JSONViewer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3A242D7904FA57E288D3DBAE /* JSONCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				3BFA2D4C9E14D89951934450 /* JSONParserTests.swift */,
+				822C1C8F42D6242F6EF4CD36 /* JSONWriterAndNodeTests.swift */,
+			);
+			path = JSONCoreTests;
+			sourceTree = "<group>";
+		};
+		3F160C152BB40F2226973868 = {
+			isa = PBXGroup;
+			children = (
+				67854388FE7AF249922F3029 /* JSONCore */,
+				3A242D7904FA57E288D3DBAE /* JSONCoreTests */,
+				8567C44E3E777A3A8B16FA5B /* JSONViewer */,
+				060EF6516EEC5563F270FB8C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		67854388FE7AF249922F3029 /* JSONCore */ = {
+			isa = PBXGroup;
+			children = (
+				BF6B059DC445C8A404E23A22 /* JSONNode.swift */,
+				59EFE8533A4AC3971F394CDD /* JSONParser.swift */,
+				435E77053D08B137E550A1AF /* JSONValue.swift */,
+				A6132AEB8A99BAFDFC35685C /* JSONWriter.swift */,
+			);
+			path = JSONCore;
+			sourceTree = "<group>";
+		};
+		8567C44E3E777A3A8B16FA5B /* JSONViewer */ = {
+			isa = PBXGroup;
+			children = (
+				FD7B6E4826CF1EAC8050D41B /* Assets.xcassets */,
+				FA062F8C71989DFAC32D465C /* DocumentView.swift */,
+				30A5CE04F729DF9D1929B47A /* Info.plist */,
+				E3F8994222F0357681D3B939 /* JSONDocument.swift */,
+				F311309F9C9B1DF5C802A7FF /* JSONOutlineView.swift */,
+				261D9EEA8DBB9E8FBE235827 /* JSONViewer.entitlements */,
+				C4B1290AE3D9F4D2330D018F /* JSONViewerApp.swift */,
+				3403E18E4ECB7AA0BEBE296A /* RawTextView.swift */,
+				848B1103E6DA80661194B37F /* TreeController.swift */,
+			);
+			path = JSONViewer;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E3476D10F066142F37BFC9C /* JSONCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 407103B902FFCF9CBCC992FC /* Build configuration list for PBXNativeTarget "JSONCore" */;
+			buildPhases = (
+				E6AAFD4102DA31D18C7BFD9F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JSONCore;
+			packageProductDependencies = (
+			);
+			productName = JSONCore;
+			productReference = 717CAEA963E166E7412C7297 /* JSONCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		A125278AA6053372E9C661AA /* JSONViewer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91EEA3ADBD3227A1DD4A783E /* Build configuration list for PBXNativeTarget "JSONViewer" */;
+			buildPhases = (
+				BE7C5FEEFD627676EE1D0E55 /* Sources */,
+				3DD4ADB2C9B598C579DABDB9 /* Resources */,
+				C8C2964832A38F20A770E05E /* Frameworks */,
+				807B2A1FC80D1BC77E7D1C4D /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F92ED92DB1C7ACA0FC75987 /* PBXTargetDependency */,
+			);
+			name = JSONViewer;
+			packageProductDependencies = (
+			);
+			productName = JSONViewer;
+			productReference = 61A5F1E334658D6552E02672 /* JSONViewer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E4A9B8CE1E14104DB014E1AA /* JSONCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ADADB98ADB88C00630ED90CD /* Build configuration list for PBXNativeTarget "JSONCoreTests" */;
+			buildPhases = (
+				4813BAD00C7F9D936B02F903 /* Sources */,
+				FBD308C353C0D047C473A393 /* Frameworks */,
+				DC9696562919B9DADE9187CB /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA6DF40F1A43BF4C91D56CD3 /* PBXTargetDependency */,
+			);
+			name = JSONCoreTests;
+			packageProductDependencies = (
+			);
+			productName = JSONCoreTests;
+			productReference = F07C22B3815C24547368D24E /* JSONCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3337EE4A589AD154C22DAF0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3E3476D10F066142F37BFC9C = {
+						DevelopmentTeam = JTU6ZV6ZZF;
+						ProvisioningStyle = Automatic;
+					};
+					A125278AA6053372E9C661AA = {
+						DevelopmentTeam = JTU6ZV6ZZF;
+						ProvisioningStyle = Automatic;
+					};
+					E4A9B8CE1E14104DB014E1AA = {
+						DevelopmentTeam = JTU6ZV6ZZF;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D5D89B72509D53C35CFEF734 /* Build configuration list for PBXProject "JSON Viewer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3F160C152BB40F2226973868;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 060EF6516EEC5563F270FB8C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3E3476D10F066142F37BFC9C /* JSONCore */,
+				E4A9B8CE1E14104DB014E1AA /* JSONCoreTests */,
+				A125278AA6053372E9C661AA /* JSONViewer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3DD4ADB2C9B598C579DABDB9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACF220C96280D9BC16FC4E48 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4813BAD00C7F9D936B02F903 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D0B8674571C72CE13162F3F /* JSONParserTests.swift in Sources */,
+				B35E925F4BB1108764645AE8 /* JSONWriterAndNodeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE7C5FEEFD627676EE1D0E55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7AC519774262314906C2B283 /* DocumentView.swift in Sources */,
+				E2592AF074335BC29603B35B /* JSONDocument.swift in Sources */,
+				42742832259AFA363DBE8701 /* JSONOutlineView.swift in Sources */,
+				02448E0792EB224C154A5025 /* JSONViewerApp.swift in Sources */,
+				531D26DA9C76693D7E128A47 /* RawTextView.swift in Sources */,
+				2FE9A5523C9AE54C7FA08402 /* TreeController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6AAFD4102DA31D18C7BFD9F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23FA0BCF16F6955B473F0AA0 /* JSONNode.swift in Sources */,
+				B415296D88CF31FC9459DD3C /* JSONParser.swift in Sources */,
+				85A0C51A8C7EE116F374D52A /* JSONValue.swift in Sources */,
+				7B21BDD137152D53642BA8E1 /* JSONWriter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6F92ED92DB1C7ACA0FC75987 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E3476D10F066142F37BFC9C /* JSONCore */;
+			targetProxy = AFAA82464E9E196180CB2602 /* PBXContainerItemProxy */;
+		};
+		DA6DF40F1A43BF4C91D56CD3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E3476D10F066142F37BFC9C /* JSONCore */;
+			targetProxy = 944BB3FD7568EAA23F1FD9F3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0ABD0A82F21A52B54BE5A0CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer.JSONCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		6EDAF4F19DEBD0D5726DD589 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer.JSONCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		8172169EBBF454C7BA393F02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer.JSONCoreTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		900E4CB3F4B42D72AD2349C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JSONViewer/JSONViewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = JSONViewer/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer;
+				PRODUCT_NAME = "JSON Viewer";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E2254E51624B978C1C18E529 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer.JSONCoreTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E263AED59982C5BE19CA6BE3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JSONViewer/JSONViewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = JSONViewer/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer;
+				PRODUCT_NAME = "JSON Viewer";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		F8BC870773EEAFA6D01538DB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = JTU6ZV6ZZF;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		FAC9EBD405798AF550801F6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = JTU6ZV6ZZF;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		407103B902FFCF9CBCC992FC /* Build configuration list for PBXNativeTarget "JSONCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EDAF4F19DEBD0D5726DD589 /* Debug */,
+				0ABD0A82F21A52B54BE5A0CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		91EEA3ADBD3227A1DD4A783E /* Build configuration list for PBXNativeTarget "JSONViewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E263AED59982C5BE19CA6BE3 /* Debug */,
+				900E4CB3F4B42D72AD2349C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ADADB98ADB88C00630ED90CD /* Build configuration list for PBXNativeTarget "JSONCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8172169EBBF454C7BA393F02 /* Debug */,
+				E2254E51624B978C1C18E529 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5D89B72509D53C35CFEF734 /* Build configuration list for PBXProject "JSON Viewer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8BC870773EEAFA6D01538DB /* Debug */,
+				FAC9EBD405798AF550801F6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A3337EE4A589AD154C22DAF0 /* Project object */;
+}

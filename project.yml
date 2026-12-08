@@ -1,0 +1,65 @@
+name: JSON Viewer
+options:
+  bundleIdPrefix: com.cheney
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: JTU6ZV6ZZF
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  JSONCore:
+    type: framework
+    platform: macOS
+    sources: [JSONCore]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cheney.JSONViewer.JSONCore
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+        DEFINES_MODULE: YES
+  JSONCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [JSONCoreTests]
+    dependencies:
+      - target: JSONCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cheney.JSONViewer.JSONCoreTests
+        GENERATE_INFOPLIST_FILE: YES
+  JSONViewer:
+    type: application
+    platform: macOS
+    sources: [JSONViewer]
+    dependencies:
+      - target: JSONCore
+        embed: true
+    settings:
+      base:
+        PRODUCT_NAME: JSON Viewer
+        PRODUCT_BUNDLE_IDENTIFIER: com.cheney.JSONViewer
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: JSONViewer/Info.plist
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Thomas Cheney"
+        CODE_SIGN_ENTITLEMENTS: JSONViewer/JSONViewer.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_PREVIEWS: YES
+schemes:
+  JSON Viewer:
+    build:
+      targets:
+        JSONViewer: all
+    test:
+      targets:
+        - JSONCoreTests

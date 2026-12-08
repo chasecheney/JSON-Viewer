@@ -1,0 +1,15 @@
+{
+  "name": "JSON Viewer sample",
+  "version": 1.0,
+  "bigNumber": 12345678901234567890123,
+  "active": true,
+  "nothing": null,
+  "first name": "Ada",
+  "tags": ["swift", "macos", "json"],
+  "users": [
+    { "id": 1, "email": "ada@example.com", "roles": ["admin"] },
+    { "id": 2, "email": "grace@example.com", "roles": [], "note": "multi\nline \"quoted\" text — café 😀" }
+  ],
+  "nested": { "a": { "b": { "c": { "d": "deep" } } } },
+  "empty": {}
+}
