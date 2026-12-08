@@ -14,6 +14,7 @@ struct JSONViewerApp: App {
 
 struct ViewerCommands: Commands {
     @FocusedValue(\.treeController) private var tree
+    @AppStorage(AppSettings.wrapLongValues) private var wrapLongValues = AppSettings.wrapLongValuesDefault
 
     var body: some Commands {
         CommandGroup(before: .toolbar) {
@@ -23,6 +24,12 @@ struct ViewerCommands: Commands {
             Button("Show Raw Text") { tree?.mode = .raw }
                 .keyboardShortcut("2", modifiers: .command)
                 .disabled(tree == nil)
+
+            Divider()
+
+            // App-wide setting: applies to every open window and is remembered between launches.
+            Toggle("Wrap Long Values", isOn: $wrapLongValues)
+                .keyboardShortcut("l", modifiers: [.command, .option])
 
             Divider()
 
@@ -42,6 +49,11 @@ struct ViewerCommands: Commands {
             Divider()
         }
     }
+}
+
+enum AppSettings {
+    static let wrapLongValues = "wrapLongValues"
+    static let wrapLongValuesDefault = true
 }
 
 extension FocusedValues {

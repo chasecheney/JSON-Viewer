@@ -4,6 +4,7 @@ import SwiftUI
 struct DocumentView: View {
     let document: JSONDocument
     @State private var tree = TreeController()
+    @AppStorage(AppSettings.wrapLongValues) private var wrapLongValues = AppSettings.wrapLongValuesDefault
 
     var body: some View {
         VStack(spacing: 0) {
@@ -11,15 +12,15 @@ struct DocumentView: View {
             case .success:
                 // The outline stays alive under the raw view so expansion state survives switching.
                 ZStack {
-                    JSONOutlineView(controller: tree)
+                    JSONOutlineView(controller: tree, wraps: wrapLongValues)
                     if tree.mode == .raw {
-                        RawTextView(text: document.text)
+                        RawTextView(text: document.text, wraps: wrapLongValues)
                             .background(Color(nsColor: .textBackgroundColor))
                     }
                 }
             case .failure(let error):
                 ParseErrorBanner(error: error)
-                RawTextView(text: document.text, highlight: (error.line, error.column))
+                RawTextView(text: document.text, wraps: wrapLongValues, highlight: (error.line, error.column))
             }
             Divider()
             StatusBar(document: document, tree: tree)
@@ -46,6 +47,11 @@ struct DocumentView: View {
                     .help("Expand All (⌥⌘→)")
                     .disabled(!tree.canUseTree)
                 }
+
+                Toggle(isOn: $wrapLongValues) {
+                    Label("Wrap Long Values", systemImage: "text.justify.left")
+                }
+                .help("Wrap long values onto several lines in every window (⌥⌘L)")
             }
         }
         .focusedSceneValue(\.treeController, tree)

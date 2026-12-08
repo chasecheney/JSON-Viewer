@@ -5,6 +5,7 @@ import SwiftUI
 /// (1-based, column counted in Unicode scalars, matching `JSONParseError`).
 struct RawTextView: NSViewRepresentable {
     let text: String
+    var wraps = true
     var highlight: (line: Int, column: Int)?
 
     func makeNSView(context: Context) -> NSScrollView {
@@ -19,6 +20,7 @@ struct RawTextView: NSViewRepresentable {
         textView.textContainerInset = NSSize(width: 6, height: 6)
         textView.layoutManager?.allowsNonContiguousLayout = true
         textView.string = text
+        Self.apply(wraps: wraps, to: textView, in: scroll)
 
         if let highlight {
             let range = Self.range(line: highlight.line, column: highlight.column, in: text)
@@ -33,8 +35,29 @@ struct RawTextView: NSViewRepresentable {
     }
 
     func updateNSView(_ scroll: NSScrollView, context: Context) {
-        guard let textView = scroll.documentView as? NSTextView, textView.string != text else { return }
-        textView.string = text
+        guard let textView = scroll.documentView as? NSTextView else { return }
+        if textView.string != text { textView.string = text }
+        if textView.isHorizontallyResizable == wraps {
+            Self.apply(wraps: wraps, to: textView, in: scroll)
+        }
+    }
+
+    /// Switches between wrapping at the window edge and one long line per source line.
+    private static func apply(wraps: Bool, to textView: NSTextView, in scroll: NSScrollView) {
+        let huge = CGFloat.greatestFiniteMagnitude
+        scroll.hasHorizontalScroller = !wraps
+        textView.isHorizontallyResizable = !wraps
+        textView.maxSize = NSSize(width: huge, height: huge)
+        textView.autoresizingMask = [.width]
+        guard let container = textView.textContainer else { return }
+        container.widthTracksTextView = wraps
+        if wraps {
+            container.containerSize = NSSize(width: scroll.contentSize.width, height: huge)
+            textView.frame.size.width = scroll.contentSize.width
+        } else {
+            container.containerSize = NSSize(width: huge, height: huge)
+        }
+        textView.sizeToFit()
     }
 
     /// NSRange of the character at line/column, or an empty range at the end of the text.
