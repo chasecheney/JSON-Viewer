@@ -14,7 +14,8 @@ struct JSONOutlineView: NSViewRepresentable {
     }
 
     func makeNSView(context: Context) -> NSScrollView {
-        let outline = NSOutlineView()
+        let outline = JSONOutlineTableView()
+        outline.controller = controller
         outline.headerView = NSTableHeaderView()
         outline.usesAlternatingRowBackgroundColors = true
         outline.style = .fullWidth
@@ -36,6 +37,10 @@ struct JSONOutlineView: NSViewRepresentable {
 
         outline.dataSource = context.coordinator
         outline.delegate = context.coordinator
+
+        let menu = NSMenu()
+        menu.delegate = context.coordinator
+        outline.menu = menu
         outline.autosaveName = "JSONOutlineColumns"
         outline.autosaveTableColumns = true
 
@@ -97,7 +102,7 @@ struct JSONOutlineView: NSViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject, NSOutlineViewDataSource, NSOutlineViewDelegate {
+    final class Coordinator: NSObject, NSOutlineViewDataSource, NSOutlineViewDelegate, NSMenuDelegate {
         let controller: TreeController
         var wraps: Bool
         private(set) var shownRoot: JSONNode?
@@ -233,6 +238,33 @@ struct JSONOutlineView: NSViewRepresentable {
             }
         }
 
+        // MARK: Context menu
+
+        func menuNeedsUpdate(_ menu: NSMenu) {
+            menu.removeAllItems()
+            guard let outline = controller.outlineView,
+                  let node = outline.item(atRow: outline.clickedRow) as? JSONNode else { return }
+            for format in JSONCopyFormat.allCases {
+                if format == .json { menu.addItem(.separator()) }
+                let item = NSMenuItem(title: node.copyTitle(format), action: #selector(copyFromMenu(_:)), keyEquivalent: "")
+                item.target = self
+                item.representedObject = CopyRequest(node: node, format: format)
+                item.isEnabled = node.copyText(format) != nil
+                switch format {
+                case .value: item.keyEquivalent = "c"; item.keyEquivalentModifierMask = .command
+                case .path: item.keyEquivalent = "c"; item.keyEquivalentModifierMask = [.command, .option]
+                case .json: item.keyEquivalent = "c"; item.keyEquivalentModifierMask = [.command, .shift]
+                default: break
+                }
+                menu.addItem(item)
+            }
+        }
+
+        @objc private func copyFromMenu(_ sender: NSMenuItem) {
+            guard let request = sender.representedObject as? CopyRequest else { return }
+            controller.copy(request.format, of: request.node)
+        }
+
         func outlineViewSelectionDidChange(_ notification: Notification) {
             guard let outline = notification.object as? NSOutlineView else { return }
             controller.selectedNode = outline.item(atRow: outline.selectedRow) as? JSONNode
@@ -327,5 +359,32 @@ final class JSONCellView: NSTableCellView {
         measuringField.stringValue = text
         let size = measuringField.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: width, height: .greatestFiniteMagnitude))
         return ceil(size?.height ?? 0) + 2 * verticalInset
+    }
+}
+
+/// Boxes a context-menu action's target (NSMenuItem.representedObject needs an object).
+private final class CopyRequest: NSObject {
+    let node: JSONNode
+    let format: JSONCopyFormat
+
+    init(node: JSONNode, format: JSONCopyFormat) {
+        self.node = node
+        self.format = format
+    }
+}
+
+/// Outline view that answers Edit > Copy (⌘C) with the selected row's value.
+final class JSONOutlineTableView: NSOutlineView, NSMenuItemValidation {
+    weak var controller: TreeController?
+
+    @objc func copy(_ sender: Any?) {
+        controller?.copy(.value)
+    }
+
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(copy(_:)) {
+            return controller?.selectedNode != nil
+        }
+        return true
     }
 }

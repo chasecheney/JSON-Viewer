@@ -30,6 +30,10 @@ final class TreeController {
     @ObservationIgnored private(set) var activeMatcher: JSONMatcher?
     @ObservationIgnored private var searchTask: Task<Void, Never>?
 
+    /// Short confirmation shown in the status bar after copying, e.g. "Copied Path".
+    private(set) var copyMessage: String?
+    @ObservationIgnored private var copyMessageTask: Task<Void, Never>?
+
     @ObservationIgnored weak var outlineView: NSOutlineView?
     @ObservationIgnored weak var rawTextView: NSTextView?
 
@@ -64,6 +68,31 @@ final class TreeController {
             }
         }
         expand(root, depth: 0)
+    }
+
+    // MARK: Copy
+
+    var canCopy: Bool { mode == .tree && selectedNode != nil }
+
+    /// Copies `node` (default: the selected row) to the clipboard in `format`.
+    func copy(_ format: JSONCopyFormat, of node: JSONNode? = nil) {
+        guard let node = node ?? selectedNode, let text = node.copyText(format) else {
+            NSSound.beep()
+            return
+        }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
+
+        let title = node.copyTitle(format)
+        copyMessage = "Copied " + title.replacingOccurrences(of: "Copy ", with: "")
+            .replacingOccurrences(of: "as ", with: "")
+        copyMessageTask?.cancel()
+        copyMessageTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            self?.copyMessage = nil
+        }
     }
 
     // MARK: Search

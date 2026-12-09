@@ -121,6 +121,11 @@ private struct StatusBar: View {
                     .help(node.path)
             }
             Spacer(minLength: 0)
+            if let message = tree.copyMessage {
+                Label(message, systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                    .transition(.opacity)
+            }
             if tree.root != nil {
                 Text("\(tree.nodeCount.formatted()) values")
             }

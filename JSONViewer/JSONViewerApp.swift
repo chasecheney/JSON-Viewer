@@ -37,6 +37,21 @@ struct ViewerCommands: Commands {
             .disabled(tree == nil)
         }
 
+        // Extra copy formats beside Edit > Copy (⌘C copies the selected value).
+        CommandGroup(after: .pasteboard) {
+            Divider()
+            Button("Copy Key") { tree?.copy(.key) }
+                .disabled(tree?.canCopy != true)
+            Button("Copy Path") { tree?.copy(.path) }
+                .keyboardShortcut("c", modifiers: [.command, .option])
+                .disabled(tree?.canCopy != true)
+            Button("Copy as JSON") { tree?.copy(.json) }
+                .keyboardShortcut("c", modifiers: [.command, .shift])
+                .disabled(tree?.canCopy != true)
+            Button("Copy as Minified JSON") { tree?.copy(.minifiedJSON) }
+                .disabled(tree?.canCopy != true)
+        }
+
         CommandGroup(before: .toolbar) {
             Button("Show Tree") { tree?.mode = .tree }
                 .keyboardShortcut("1", modifiers: .command)
