@@ -4,7 +4,7 @@ import SwiftUI
 @main
 struct JSONViewerApp: App {
     var body: some Scene {
-        DocumentGroup(viewing: JSONDocument.self) { file in
+        DocumentGroup(newDocument: { JSONDocument() }) { file in
             DocumentView(document: file.document)
         }
         .commands {
@@ -35,6 +35,53 @@ struct ViewerCommands: Commands {
                     .disabled(tree?.root == nil)
             }
             .disabled(tree == nil)
+        }
+
+        CommandGroup(after: .saveItem) {
+            Menu("Save Format") {
+                ForEach(SaveFormat.allCases) { format in
+                    Toggle(format.title, isOn: Binding(
+                        get: { tree?.document?.saveFormat == format },
+                        set: { if $0 { tree?.setSaveFormat(format) } }
+                    ))
+                }
+                Divider()
+                Toggle("Sort Keys Alphabetically", isOn: Binding(
+                    get: { tree?.document?.sortKeysOnSave ?? false },
+                    set: { tree?.setSortKeysOnSave($0) }
+                ))
+            }
+            .disabled(tree?.editor == nil)
+        }
+
+        CommandMenu("Item") {
+            Button("Edit Key") { tree?.beginEditing(.key) }
+                .disabled(tree?.canEdit(.key, of: tree?.selectedNode) != true)
+            Button("Edit Value") { tree?.beginEditing(.value) }
+                .disabled(tree?.canEdit(.value, of: tree?.selectedNode) != true)
+            Divider()
+            Button("Add Item Below") { tree?.addSibling() }
+                .keyboardShortcut(.return, modifiers: .command)
+                .disabled(tree?.canAddSibling(after: tree?.selectedNode) != true)
+            Button("Add Child") { tree?.addChild() }
+                .keyboardShortcut(.return, modifiers: [.command, .shift])
+                .disabled(tree?.canAddChild(to: tree?.selectedNode ?? tree?.root) != true)
+            Button("Duplicate") { tree?.duplicate() }
+                .keyboardShortcut("d", modifiers: .command)
+                .disabled(tree?.canDelete(tree?.selectedNode) != true)
+            Menu("Change Type") {
+                ForEach(JSONKind.allCases, id: \.self) { kind in
+                    Toggle(kind.displayName, isOn: Binding(
+                        get: { tree?.selectedNode?.kind == kind },
+                        set: { _ in tree?.changeType(kind) }
+                    ))
+                }
+            }
+            .disabled(tree?.canEdit != true || tree?.selectedNode == nil)
+            Divider()
+            Button("Delete") { tree?.delete() }
+                .keyboardShortcut(.delete, modifiers: .command)
+                .disabled(tree?.canDelete(tree?.selectedNode) != true)
         }
 
         // Extra copy formats beside Edit > Copy (⌘C copies the selected value).

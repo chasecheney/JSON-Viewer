@@ -41,6 +41,8 @@ struct JSONOutlineView: NSViewRepresentable {
         let menu = NSMenu()
         menu.delegate = context.coordinator
         outline.menu = menu
+        outline.target = context.coordinator
+        outline.doubleAction = #selector(Coordinator.doubleClicked(_:))
         outline.autosaveName = "JSONOutlineColumns"
         outline.autosaveTableColumns = true
 
@@ -131,7 +133,7 @@ struct JSONOutlineView: NSViewRepresentable {
         }
 
         private func displayText(for node: JSONNode) -> String {
-            let summary = node.value.summary
+            let summary = node.summary
             // Cap what is drawn so a multi-megabyte string can't stall layout.
             let limit = wraps ? 20_000 : 2_000
             return summary.count > limit ? String(summary.prefix(limit)) + "…" : summary
@@ -238,31 +240,75 @@ struct JSONOutlineView: NSViewRepresentable {
             }
         }
 
-        // MARK: Context menu
+        // MARK: Double-click and context menu
+
+        /// Double-click edits the clicked key or value; on objects and arrays it opens or closes them.
+        @objc func doubleClicked(_ sender: NSOutlineView) {
+            let row = sender.clickedRow
+            guard row >= 0, let node = sender.item(atRow: row) as? JSONNode else { return }
+            let column = sender.clickedColumn >= 0 ? Column(sender.tableColumns[sender.clickedColumn].identifier) : nil
+            if column == .key, controller.canEdit(.key, of: node) {
+                controller.beginEditing(.key, of: node)
+            } else if column == .value, controller.canEdit(.value, of: node) {
+                controller.beginEditing(.value, of: node)
+            } else if node.isContainer {
+                if sender.isItemExpanded(node) { sender.collapseItem(node) } else { sender.expandItem(node) }
+            }
+        }
 
         func menuNeedsUpdate(_ menu: NSMenu) {
             menu.removeAllItems()
             guard let outline = controller.outlineView,
                   let node = outline.item(atRow: outline.clickedRow) as? JSONNode else { return }
+            let tree = controller
+
+            if tree.canEdit {
+                add(to: menu, "Edit Key", enabled: tree.canEdit(.key, of: node)) { tree.beginEditing(.key, of: node) }
+                add(to: menu, "Edit Value", enabled: tree.canEdit(.value, of: node)) { tree.beginEditing(.value, of: node) }
+                menu.addItem(.separator())
+                add(to: menu, "Add Item Below", enabled: tree.canAddSibling(after: node)) { tree.addSibling(after: node) }
+                add(to: menu, "Add Child", enabled: tree.canAddChild(to: node)) { tree.addChild(to: node) }
+                add(to: menu, "Duplicate", enabled: tree.canDelete(node)) { tree.duplicate(node) }
+
+                let typeItem = NSMenuItem(title: "Change Type", action: nil, keyEquivalent: "")
+                let typeMenu = NSMenu()
+                for kind in JSONKind.allCases {
+                    let item = add(to: typeMenu, kind.displayName, enabled: true) { tree.changeType(kind, of: node) }
+                    item.state = node.kind == kind ? .on : .off
+                }
+                typeItem.submenu = typeMenu
+                menu.addItem(typeItem)
+                menu.addItem(.separator())
+                add(to: menu, "Delete", enabled: tree.canDelete(node)) { tree.delete(node) }
+                menu.addItem(.separator())
+            }
+
             for format in JSONCopyFormat.allCases {
                 if format == .json { menu.addItem(.separator()) }
-                let item = NSMenuItem(title: node.copyTitle(format), action: #selector(copyFromMenu(_:)), keyEquivalent: "")
-                item.target = self
-                item.representedObject = CopyRequest(node: node, format: format)
-                item.isEnabled = node.copyText(format) != nil
+                let item = add(to: menu, node.copyTitle(format), enabled: node.copyText(format) != nil) {
+                    tree.copy(format, of: node)
+                }
                 switch format {
                 case .value: item.keyEquivalent = "c"; item.keyEquivalentModifierMask = .command
                 case .path: item.keyEquivalent = "c"; item.keyEquivalentModifierMask = [.command, .option]
                 case .json: item.keyEquivalent = "c"; item.keyEquivalentModifierMask = [.command, .shift]
                 default: break
                 }
-                menu.addItem(item)
             }
         }
 
-        @objc private func copyFromMenu(_ sender: NSMenuItem) {
-            guard let request = sender.representedObject as? CopyRequest else { return }
-            controller.copy(request.format, of: request.node)
+        @discardableResult
+        private func add(to menu: NSMenu, _ title: String, enabled: Bool, action: @escaping @MainActor () -> Void) -> NSMenuItem {
+            let item = NSMenuItem(title: title, action: enabled ? #selector(runMenuAction(_:)) : nil, keyEquivalent: "")
+            item.target = self
+            item.representedObject = MenuAction(action)
+            item.isEnabled = enabled
+            menu.addItem(item)
+            return item
+        }
+
+        @objc private func runMenuAction(_ sender: NSMenuItem) {
+            (sender.representedObject as? MenuAction)?.run()
         }
 
         func outlineViewSelectionDidChange(_ notification: Notification) {
@@ -318,6 +364,42 @@ final class JSONCellView: NSTableCellView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
+    // MARK: In-place editing
+
+    enum EditOutcome {
+        case commit(String, movement: NSTextMovement)
+        case cancel
+    }
+
+    private var editCompletion: ((EditOutcome) -> Void)?
+    private var editCancelled = false
+
+    /// Turns the label into an editable field showing `text`, all selected.
+    /// Return, Tab or clicking elsewhere commits; Escape cancels. ⌥↩ inserts a line break.
+    func beginEditing(text: String, completion: @escaping (EditOutcome) -> Void) {
+        editCompletion = completion
+        editCancelled = false
+        field.attributedStringValue = NSAttributedString(string: "")
+        field.stringValue = text
+        field.textColor = .labelColor
+        field.isEditable = true
+        field.isSelectable = true
+        field.drawsBackground = true
+        field.backgroundColor = .textBackgroundColor
+        field.cell?.isScrollable = !wraps
+        field.delegate = self
+        window?.makeFirstResponder(field)
+        field.currentEditor()?.selectAll(nil)
+    }
+
+    private func endEditingAppearance() {
+        field.isEditable = false
+        field.isSelectable = false
+        field.drawsBackground = false
+        field.delegate = nil
+        Self.configure(field, wraps: wraps)
+    }
+
     override func layout() {
         super.layout()
         let width = max(bounds.width - 2 * Self.horizontalInset, 0)
@@ -362,29 +444,72 @@ final class JSONCellView: NSTableCellView {
     }
 }
 
-/// Boxes a context-menu action's target (NSMenuItem.representedObject needs an object).
-private final class CopyRequest: NSObject {
-    let node: JSONNode
-    let format: JSONCopyFormat
+extension JSONCellView: NSTextFieldDelegate {
+    func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+        if selector == #selector(NSResponder.cancelOperation(_:)) {
+            editCancelled = true
+            // Moving focus away ends editing; controlTextDidEndEditing then reports the cancel.
+            window?.makeFirstResponder(enclosingOutline)
+            return true
+        }
+        return false
+    }
 
-    init(node: JSONNode, format: JSONCopyFormat) {
-        self.node = node
-        self.format = format
+    func controlTextDidEndEditing(_ notification: Notification) {
+        guard let completion = editCompletion else { return }
+        editCompletion = nil
+        let raw = notification.userInfo?["NSTextMovement"] as? Int ?? NSTextMovement.other.rawValue
+        let movement = NSTextMovement(rawValue: raw) ?? .other
+        let text = field.stringValue
+        endEditingAppearance()
+        completion(editCancelled ? .cancel : .commit(text, movement: movement))
+    }
+
+    private var enclosingOutline: NSView? {
+        var view = superview
+        while let v = view, !(v is NSOutlineView) { view = v.superview }
+        return view
     }
 }
 
-/// Outline view that answers Edit > Copy (⌘C) with the selected row's value.
+/// Boxes a context-menu action (NSMenuItem.representedObject needs an object).
+private final class MenuAction: NSObject {
+    let run: @MainActor () -> Void
+
+    init(_ run: @escaping @MainActor () -> Void) {
+        self.run = run
+    }
+}
+
+/// Outline view with the editing keys: Return edits, Delete removes, ⌘C copies the value.
 final class JSONOutlineTableView: NSOutlineView, NSMenuItemValidation {
     weak var controller: TreeController?
+
+    override func keyDown(with event: NSEvent) {
+        let plain = event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty
+        switch event.keyCode {
+        case 36 where plain, 76 where plain: // Return, Enter
+            controller?.editSelected()
+        case 51 where plain, 117 where plain: // Delete, Forward Delete
+            controller?.delete()
+        default:
+            super.keyDown(with: event)
+        }
+    }
 
     @objc func copy(_ sender: Any?) {
         controller?.copy(.value)
     }
 
+    @objc func delete(_ sender: Any?) {
+        controller?.delete()
+    }
+
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        if menuItem.action == #selector(copy(_:)) {
-            return controller?.selectedNode != nil
+        switch menuItem.action {
+        case #selector(copy(_:)): controller?.selectedNode != nil
+        case #selector(delete(_:)): controller?.canDelete(controller?.selectedNode) == true
+        default: true
         }
-        return true
     }
 }

@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		02448E0792EB224C154A5025 /* JSONViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B1290AE3D9F4D2330D018F /* JSONViewerApp.swift */; };
+		230EF0F6206C51FF82A8F015 /* JSONEditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112AD4509C637F4E2C1A9C0B /* JSONEditingTests.swift */; };
 		23FA0BCF16F6955B473F0AA0 /* JSONNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF6B059DC445C8A404E23A22 /* JSONNode.swift */; };
 		2B3CA2C4AB020F3C7607C4D1 /* JSONSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A878F638D666591E2483ADC /* JSONSearch.swift */; };
 		2FE9A5523C9AE54C7FA08402 /* TreeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848B1103E6DA80661194B37F /* TreeController.swift */; };
 		394B81C9B58371F6E95B4C35 /* JSONSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BE56C2A46B9B4E606D2B333 /* JSONSearchTests.swift */; };
+		3ED7A314F33AAEA902CEDD43 /* JSONTreeEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C3114464C65DC7B9507CE3 /* JSONTreeEditor.swift */; };
 		42742832259AFA363DBE8701 /* JSONOutlineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F311309F9C9B1DF5C802A7FF /* JSONOutlineView.swift */; };
 		4919B837B848DF08E0213CFF /* JSONCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; };
 		52304081B4D395BD1D191CD8 /* JSONCopyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A844DDC3DB5FC603D472E3C /* JSONCopyTests.swift */; };
@@ -26,6 +28,7 @@
 		B415296D88CF31FC9459DD3C /* JSONParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59EFE8533A4AC3971F394CDD /* JSONParser.swift */; };
 		C13441366EF582D18AEBB42D /* JSONCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728BF983E2AFA8FB786E7A80 /* JSONCopy.swift */; };
 		D7350A8D8B320D30487A3F3B /* JSONCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		DDDF6A3E8E27BA71AA723AAD /* JSONEditing.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFF425DDF0135B197DDD5852 /* JSONEditing.swift */; };
 		E2592AF074335BC29603B35B /* JSONDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F8994222F0357681D3B939 /* JSONDocument.swift */; };
 		F1B51E75FC0ED67623BCE226 /* JSONCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -73,7 +76,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		112AD4509C637F4E2C1A9C0B /* JSONEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONEditingTests.swift; sourceTree = "<group>"; };
 		1A878F638D666591E2483ADC /* JSONSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONSearch.swift; sourceTree = "<group>"; };
+		24C3114464C65DC7B9507CE3 /* JSONTreeEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONTreeEditor.swift; sourceTree = "<group>"; };
 		261D9EEA8DBB9E8FBE235827 /* JSONViewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JSONViewer.entitlements; sourceTree = "<group>"; };
 		2BE56C2A46B9B4E606D2B333 /* JSONSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONSearchTests.swift; sourceTree = "<group>"; };
 		30A5CE04F729DF9D1929B47A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -95,6 +100,7 @@
 		F311309F9C9B1DF5C802A7FF /* JSONOutlineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONOutlineView.swift; sourceTree = "<group>"; };
 		FA062F8C71989DFAC32D465C /* DocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentView.swift; sourceTree = "<group>"; };
 		FD7B6E4826CF1EAC8050D41B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FFF425DDF0135B197DDD5852 /* JSONEditing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONEditing.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -131,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				7A844DDC3DB5FC603D472E3C /* JSONCopyTests.swift */,
+				112AD4509C637F4E2C1A9C0B /* JSONEditingTests.swift */,
 				3BFA2D4C9E14D89951934450 /* JSONParserTests.swift */,
 				2BE56C2A46B9B4E606D2B333 /* JSONSearchTests.swift */,
 				822C1C8F42D6242F6EF4CD36 /* JSONWriterAndNodeTests.swift */,
@@ -152,9 +159,11 @@
 			isa = PBXGroup;
 			children = (
 				728BF983E2AFA8FB786E7A80 /* JSONCopy.swift */,
+				FFF425DDF0135B197DDD5852 /* JSONEditing.swift */,
 				BF6B059DC445C8A404E23A22 /* JSONNode.swift */,
 				59EFE8533A4AC3971F394CDD /* JSONParser.swift */,
 				1A878F638D666591E2483ADC /* JSONSearch.swift */,
+				24C3114464C65DC7B9507CE3 /* JSONTreeEditor.swift */,
 				435E77053D08B137E550A1AF /* JSONValue.swift */,
 				A6132AEB8A99BAFDFC35685C /* JSONWriter.swift */,
 			);
@@ -299,6 +308,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				52304081B4D395BD1D191CD8 /* JSONCopyTests.swift in Sources */,
+				230EF0F6206C51FF82A8F015 /* JSONEditingTests.swift in Sources */,
 				8D0B8674571C72CE13162F3F /* JSONParserTests.swift in Sources */,
 				394B81C9B58371F6E95B4C35 /* JSONSearchTests.swift in Sources */,
 				B35E925F4BB1108764645AE8 /* JSONWriterAndNodeTests.swift in Sources */,
@@ -323,9 +333,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				C13441366EF582D18AEBB42D /* JSONCopy.swift in Sources */,
+				DDDF6A3E8E27BA71AA723AAD /* JSONEditing.swift in Sources */,
 				23FA0BCF16F6955B473F0AA0 /* JSONNode.swift in Sources */,
 				B415296D88CF31FC9459DD3C /* JSONParser.swift in Sources */,
 				2B3CA2C4AB020F3C7607C4D1 /* JSONSearch.swift in Sources */,
+				3ED7A314F33AAEA902CEDD43 /* JSONTreeEditor.swift in Sources */,
 				85A0C51A8C7EE116F374D52A /* JSONValue.swift in Sources */,
 				7B21BDD137152D53642BA8E1 /* JSONWriter.swift in Sources */,
 			);

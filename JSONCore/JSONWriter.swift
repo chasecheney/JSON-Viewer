@@ -4,6 +4,7 @@ import Foundation
 public enum JSONWriter {
     public enum Style: Sendable, Equatable {
         case pretty(indent: Int)
+        case tabs
         case minified
     }
 
@@ -58,9 +59,16 @@ public enum JSONWriter {
     }
 
     private static func newline(into out: inout String, style: Style, level: Int) {
-        guard case .pretty(let indent) = style else { return }
-        out += "\n"
-        out += String(repeating: " ", count: indent * level)
+        switch style {
+        case .pretty(let indent):
+            out += "\n"
+            out += String(repeating: " ", count: indent * level)
+        case .tabs:
+            out += "\n"
+            out += String(repeating: "\t", count: level)
+        case .minified:
+            break
+        }
     }
 
     private static func appendQuoted(_ s: String, into out: inout String) {

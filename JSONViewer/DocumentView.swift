@@ -4,17 +4,23 @@ import SwiftUI
 struct DocumentView: View {
     let document: JSONDocument
     @State private var tree = TreeController()
+    @Environment(\.undoManager) private var undoManager
     @AppStorage(AppSettings.wrapLongValues) private var wrapLongValues = AppSettings.wrapLongValuesDefault
 
     var body: some View {
         VStack(spacing: 0) {
-            switch document.result {
-            case .success:
+            if let error = document.parseError {
+                ParseErrorBanner(error: error)
+                RawTextView(text: document.originalText, wraps: wrapLongValues, highlight: (error.line, error.column),
+                            onCreate: { tree.rawTextView = $0 })
+            } else {
                 // The outline stays alive under the raw view so expansion state survives switching.
                 ZStack {
                     JSONOutlineView(controller: tree, wraps: wrapLongValues)
                     if tree.mode == .raw {
-                        RawTextView(text: document.text, wraps: wrapLongValues, focusOnAppear: true,
+                        // Shows the text that would be saved, so edits and the save format are visible here.
+                        let _ = tree.contentVersion
+                        RawTextView(text: document.currentText, wraps: wrapLongValues, focusOnAppear: true,
                                     onCreate: { tree.rawTextView = $0 })
                             .background(Color(nsColor: .textBackgroundColor))
                     }
@@ -27,10 +33,6 @@ struct DocumentView: View {
                 .onSubmit(of: .search) { tree.nextMatch() }
                 .onChange(of: tree.searchText) { tree.scheduleSearch() }
                 .onChange(of: tree.searchOptions) { tree.scheduleSearch() }
-            case .failure(let error):
-                ParseErrorBanner(error: error)
-                RawTextView(text: document.text, wraps: wrapLongValues, highlight: (error.line, error.column),
-                            onCreate: { tree.rawTextView = $0 })
             }
             Divider()
             StatusBar(document: document, tree: tree)
@@ -38,7 +40,7 @@ struct DocumentView: View {
         .frame(minWidth: 500, minHeight: 300)
         .toolbar {
             ToolbarItemGroup {
-                if case .success = document.result {
+                if document.parseError == nil {
                     Picker("View", selection: $tree.mode) {
                         ForEach(TreeController.Mode.allCases) { Text($0.rawValue).tag($0) }
                     }
@@ -58,7 +60,7 @@ struct DocumentView: View {
                     .disabled(!tree.canUseTree)
                 }
 
-                if case .success = document.result {
+                if document.parseError == nil {
                     Menu {
                         Toggle("Match Case", isOn: $tree.searchOptions.caseSensitive)
                         Toggle("Regular Expression", isOn: $tree.searchOptions.regularExpression)
@@ -76,8 +78,11 @@ struct DocumentView: View {
         }
         .focusedSceneValue(\.treeController, tree)
         .onAppear {
-            if case .success(let value) = document.result { tree.load(value) }
+            tree.document = document
+            tree.undoManager = undoManager
+            if let editor = document.editor { tree.load(editor) }
         }
+        .onChange(of: undoManager) { tree.undoManager = undoManager }
     }
 }
 
@@ -107,6 +112,8 @@ private struct StatusBar: View {
     let tree: TreeController
 
     var body: some View {
+        // Re-read after edits: a rename changes the selected row's path without changing the selection.
+        let _ = tree.contentVersion
         HStack(spacing: 12) {
             if tree.hasSearch {
                 SearchStatus(tree: tree)
@@ -121,15 +128,21 @@ private struct StatusBar: View {
                     .help(node.path)
             }
             Spacer(minLength: 0)
-            if let message = tree.copyMessage {
-                Label(message, systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(.green)
+            if let message = tree.statusMessage {
+                Label(message.text, systemImage: message.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                    .foregroundStyle(message.isError ? .red : .green)
+                    .lineLimit(1)
                     .transition(.opacity)
             }
             if tree.root != nil {
                 Text("\(tree.nodeCount.formatted()) values")
             }
-            Text(ByteCountFormatter.string(fromByteCount: Int64(document.data.count), countStyle: .file))
+            if document.saveFormat != .original || document.sortKeysOnSave {
+                Text("Saves: \(document.saveFormat == .original ? "original format" : document.saveFormat.title.lowercased())\(document.sortKeysOnSave ? ", sorted keys" : "")")
+                    .help("Change in File > Save Format")
+            }
+            Text(ByteCountFormatter.string(fromByteCount: Int64(document.originalData.count), countStyle: .file))
+                .help("Size of the file as opened")
         }
         .font(.callout)
         .foregroundStyle(.secondary)
