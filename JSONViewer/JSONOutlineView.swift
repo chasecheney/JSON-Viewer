@@ -340,7 +340,9 @@ struct JSONOutlineView: NSViewRepresentable {
 final class JSONCellView: NSTableCellView {
     static let horizontalInset: CGFloat = 2
     static let verticalInset: CGFloat = 3
-    static let font = NSFont.monospacedSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
+    /// The font NSTableView gives a cell's text field at the default row size; measuring and
+    /// search highlighting must use the same one or wrapped rows get the wrong height.
+    static let font = NSFont.systemFont(ofSize: NSFont.systemFontSize)
 
     let field = NSTextField(labelWithString: "")
 

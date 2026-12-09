@@ -20,11 +20,15 @@
 		531D26DA9C76693D7E128A47 /* RawTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3403E18E4ECB7AA0BEBE296A /* RawTextView.swift */; };
 		7AC519774262314906C2B283 /* DocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA062F8C71989DFAC32D465C /* DocumentView.swift */; };
 		7B21BDD137152D53642BA8E1 /* JSONWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6132AEB8A99BAFDFC35685C /* JSONWriter.swift */; };
+		7D040572A9668A9469392740 /* JSONCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; };
 		85A0C51A8C7EE116F374D52A /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435E77053D08B137E550A1AF /* JSONValue.swift */; };
 		8D0B8674571C72CE13162F3F /* JSONParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFA2D4C9E14D89951934450 /* JSONParserTests.swift */; };
+		A93B1867A9F671C31EB06CB5 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD04474DDFD50B6F3F4B990B /* PreviewViewController.swift */; };
 		AC71BD345E477BD431991D2B /* JSONCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; };
 		ACF220C96280D9BC16FC4E48 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD7B6E4826CF1EAC8050D41B /* Assets.xcassets */; };
 		B35E925F4BB1108764645AE8 /* JSONWriterAndNodeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 822C1C8F42D6242F6EF4CD36 /* JSONWriterAndNodeTests.swift */; };
+		B3CD0AC99EEC415D104A08ED /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B51E86299659E929E5432AA5 /* Quartz.framework */; };
+		B402329BFE9D79797B33AC31 /* QuickLookPreview.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 020E059F82838796BD86FACC /* QuickLookPreview.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B415296D88CF31FC9459DD3C /* JSONParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59EFE8533A4AC3971F394CDD /* JSONParser.swift */; };
 		C13441366EF582D18AEBB42D /* JSONCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728BF983E2AFA8FB786E7A80 /* JSONCopy.swift */; };
 		D7350A8D8B320D30487A3F3B /* JSONCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 717CAEA963E166E7412C7297 /* JSONCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -34,12 +38,26 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		931A6DD13A9C4EC1750B49A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3337EE4A589AD154C22DAF0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E3476D10F066142F37BFC9C;
+			remoteInfo = JSONCore;
+		};
 		944BB3FD7568EAA23F1FD9F3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A3337EE4A589AD154C22DAF0 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 3E3476D10F066142F37BFC9C;
 			remoteInfo = JSONCore;
+		};
+		AC3AF0F901126D63507663E5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3337EE4A589AD154C22DAF0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AAEE9783E1E14A54EB0C1CA5;
+			remoteInfo = QuickLookPreview;
 		};
 		AFAA82464E9E196180CB2602 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -73,15 +91,29 @@
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F38209797AE71482BF7865E6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B402329BFE9D79797B33AC31 /* QuickLookPreview.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		020E059F82838796BD86FACC /* QuickLookPreview.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QuickLookPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D5DF68DDD8D51CE0F53C881 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		112AD4509C637F4E2C1A9C0B /* JSONEditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONEditingTests.swift; sourceTree = "<group>"; };
 		1A878F638D666591E2483ADC /* JSONSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONSearch.swift; sourceTree = "<group>"; };
 		24C3114464C65DC7B9507CE3 /* JSONTreeEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONTreeEditor.swift; sourceTree = "<group>"; };
 		261D9EEA8DBB9E8FBE235827 /* JSONViewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JSONViewer.entitlements; sourceTree = "<group>"; };
 		2BE56C2A46B9B4E606D2B333 /* JSONSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONSearchTests.swift; sourceTree = "<group>"; };
 		30A5CE04F729DF9D1929B47A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		30EE2736E97E68C634950EC9 /* QuickLookPreview.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuickLookPreview.entitlements; sourceTree = "<group>"; };
 		3403E18E4ECB7AA0BEBE296A /* RawTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RawTextView.swift; sourceTree = "<group>"; };
 		3BFA2D4C9E14D89951934450 /* JSONParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONParserTests.swift; sourceTree = "<group>"; };
 		435E77053D08B137E550A1AF /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
@@ -93,6 +125,8 @@
 		822C1C8F42D6242F6EF4CD36 /* JSONWriterAndNodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONWriterAndNodeTests.swift; sourceTree = "<group>"; };
 		848B1103E6DA80661194B37F /* TreeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeController.swift; sourceTree = "<group>"; };
 		A6132AEB8A99BAFDFC35685C /* JSONWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONWriter.swift; sourceTree = "<group>"; };
+		AD04474DDFD50B6F3F4B990B /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
+		B51E86299659E929E5432AA5 /* Quartz.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Quartz.framework; path = System/Library/Frameworks/Quartz.framework; sourceTree = SDKROOT; };
 		BF6B059DC445C8A404E23A22 /* JSONNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONNode.swift; sourceTree = "<group>"; };
 		C4B1290AE3D9F4D2330D018F /* JSONViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONViewerApp.swift; sourceTree = "<group>"; };
 		E3F8994222F0357681D3B939 /* JSONDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONDocument.swift; sourceTree = "<group>"; };
@@ -104,6 +138,15 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		7204A452F41BDE459111E9A6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D040572A9668A9469392740 /* JSONCore.framework in Frameworks */,
+				B3CD0AC99EEC415D104A08ED /* Quartz.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C8C2964832A38F20A770E05E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -129,8 +172,17 @@
 				717CAEA963E166E7412C7297 /* JSONCore.framework */,
 				F07C22B3815C24547368D24E /* JSONCoreTests.xctest */,
 				61A5F1E334658D6552E02672 /* JSONViewer.app */,
+				020E059F82838796BD86FACC /* QuickLookPreview.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		145A295C807A1A4A31B41857 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B51E86299659E929E5432AA5 /* Quartz.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		3A242D7904FA57E288D3DBAE /* JSONCoreTests */ = {
@@ -151,6 +203,8 @@
 				67854388FE7AF249922F3029 /* JSONCore */,
 				3A242D7904FA57E288D3DBAE /* JSONCoreTests */,
 				8567C44E3E777A3A8B16FA5B /* JSONViewer */,
+				B61CF576D0554B9FE2EA56A2 /* QuickLookPreview */,
+				145A295C807A1A4A31B41857 /* Frameworks */,
 				060EF6516EEC5563F270FB8C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -186,6 +240,16 @@
 			path = JSONViewer;
 			sourceTree = "<group>";
 		};
+		B61CF576D0554B9FE2EA56A2 /* QuickLookPreview */ = {
+			isa = PBXGroup;
+			children = (
+				0D5DF68DDD8D51CE0F53C881 /* Info.plist */,
+				AD04474DDFD50B6F3F4B990B /* PreviewViewController.swift */,
+				30EE2736E97E68C634950EC9 /* QuickLookPreview.entitlements */,
+			);
+			path = QuickLookPreview;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -213,12 +277,14 @@
 				BE7C5FEEFD627676EE1D0E55 /* Sources */,
 				3DD4ADB2C9B598C579DABDB9 /* Resources */,
 				C8C2964832A38F20A770E05E /* Frameworks */,
+				F38209797AE71482BF7865E6 /* Embed Foundation Extensions */,
 				807B2A1FC80D1BC77E7D1C4D /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				6F92ED92DB1C7ACA0FC75987 /* PBXTargetDependency */,
+				7F7876488972183132B1DAB5 /* PBXTargetDependency */,
 			);
 			name = JSONViewer;
 			packageProductDependencies = (
@@ -226,6 +292,25 @@
 			productName = JSONViewer;
 			productReference = 61A5F1E334658D6552E02672 /* JSONViewer.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AAEE9783E1E14A54EB0C1CA5 /* QuickLookPreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 42DD74B11EC60393273AADF4 /* Build configuration list for PBXNativeTarget "QuickLookPreview" */;
+			buildPhases = (
+				858CAFB6EBD2747A98B8AFB0 /* Sources */,
+				7204A452F41BDE459111E9A6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9A13A7A6941B996B4886382E /* PBXTargetDependency */,
+			);
+			name = QuickLookPreview;
+			packageProductDependencies = (
+			);
+			productName = QuickLookPreview;
+			productReference = 020E059F82838796BD86FACC /* QuickLookPreview.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		E4A9B8CE1E14104DB014E1AA /* JSONCoreTests */ = {
 			isa = PBXNativeTarget;
@@ -264,6 +349,10 @@
 						DevelopmentTeam = JTU6ZV6ZZF;
 						ProvisioningStyle = Automatic;
 					};
+					AAEE9783E1E14A54EB0C1CA5 = {
+						DevelopmentTeam = JTU6ZV6ZZF;
+						ProvisioningStyle = Automatic;
+					};
 					E4A9B8CE1E14104DB014E1AA = {
 						DevelopmentTeam = JTU6ZV6ZZF;
 						ProvisioningStyle = Automatic;
@@ -287,6 +376,7 @@
 				3E3476D10F066142F37BFC9C /* JSONCore */,
 				E4A9B8CE1E14104DB014E1AA /* JSONCoreTests */,
 				A125278AA6053372E9C661AA /* JSONViewer */,
+				AAEE9783E1E14A54EB0C1CA5 /* QuickLookPreview */,
 			);
 		};
 /* End PBXProject section */
@@ -312,6 +402,14 @@
 				8D0B8674571C72CE13162F3F /* JSONParserTests.swift in Sources */,
 				394B81C9B58371F6E95B4C35 /* JSONSearchTests.swift in Sources */,
 				B35E925F4BB1108764645AE8 /* JSONWriterAndNodeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		858CAFB6EBD2747A98B8AFB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A93B1867A9F671C31EB06CB5 /* PreviewViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -351,6 +449,16 @@
 			target = 3E3476D10F066142F37BFC9C /* JSONCore */;
 			targetProxy = AFAA82464E9E196180CB2602 /* PBXContainerItemProxy */;
 		};
+		7F7876488972183132B1DAB5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AAEE9783E1E14A54EB0C1CA5 /* QuickLookPreview */;
+			targetProxy = AC3AF0F901126D63507663E5 /* PBXContainerItemProxy */;
+		};
+		9A13A7A6941B996B4886382E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E3476D10F066142F37BFC9C /* JSONCore */;
+			targetProxy = 931A6DD13A9C4EC1750B49A7 /* PBXContainerItemProxy */;
+		};
 		DA6DF40F1A43BF4C91D56CD3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 3E3476D10F066142F37BFC9C /* JSONCore */;
@@ -379,6 +487,44 @@
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		25F17CE2CB957C7D1F957D52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = QuickLookPreview/QuickLookPreview.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = QuickLookPreview/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "JSON Viewer Preview";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).QuickLookPreview";
+				PRODUCT_MODULE_NAME = QuickLookPreview;
+				PRODUCT_NAME = "JSON Viewer Preview";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		27B0992FF7F824094ACC1887 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = QuickLookPreview/QuickLookPreview.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = QuickLookPreview/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "JSON Viewer Preview";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).QuickLookPreview";
+				PRODUCT_MODULE_NAME = QuickLookPreview;
+				PRODUCT_NAME = "JSON Viewer Preview";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Release;
 		};
@@ -437,7 +583,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "JSON Viewer";
 				SDKROOT = macosx;
 			};
@@ -475,7 +621,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.cheney.JSONViewer;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "JSON Viewer";
 				SDKROOT = macosx;
 			};
@@ -485,6 +631,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.cheney.JSONViewer;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -556,6 +703,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.cheney.JSONViewer;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -624,6 +772,15 @@
 			buildConfigurations = (
 				6EDAF4F19DEBD0D5726DD589 /* Debug */,
 				0ABD0A82F21A52B54BE5A0CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		42DD74B11EC60393273AADF4 /* Build configuration list for PBXNativeTarget "QuickLookPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25F17CE2CB957C7D1F957D52 /* Debug */,
+				27B0992FF7F824094ACC1887 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

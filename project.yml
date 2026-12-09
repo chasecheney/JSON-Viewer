@@ -9,6 +9,8 @@ settings:
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: JTU6ZV6ZZF
+    # The app's bundle ID; the Quick Look extension's ID is derived from it.
+    APP_BUNDLE_ID: com.cheney.JSONViewer
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     ENABLE_HARDENED_RUNTIME: YES
@@ -43,10 +45,12 @@ targets:
     dependencies:
       - target: JSONCore
         embed: true
+      - target: QuickLookPreview
+        embed: true
     settings:
       base:
         PRODUCT_NAME: JSON Viewer
-        PRODUCT_BUNDLE_IDENTIFIER: com.cheney.JSONViewer
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: JSONViewer/Info.plist
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
@@ -55,6 +59,28 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_APP_SANDBOX: YES
         ENABLE_PREVIEWS: YES
+  QuickLookPreview:
+    type: app-extension
+    platform: macOS
+    sources: [QuickLookPreview]
+    dependencies:
+      - target: JSONCore
+        embed: false
+      - sdk: Quartz.framework
+    settings:
+      base:
+        PRODUCT_NAME: JSON Viewer Preview
+        PRODUCT_MODULE_NAME: QuickLookPreview
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).QuickLookPreview
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: QuickLookPreview/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: JSON Viewer Preview
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Thomas Cheney"
+        CODE_SIGN_ENTITLEMENTS: QuickLookPreview/QuickLookPreview.entitlements
+        ENABLE_APP_SANDBOX: YES
+        SKIP_INSTALL: YES
+        # JSONCore is embedded in the app's Frameworks folder.
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks"
 schemes:
   JSON Viewer:
     build:
