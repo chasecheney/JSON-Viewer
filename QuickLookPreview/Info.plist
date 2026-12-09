@@ -11,6 +11,9 @@
 			<key>QLSupportedContentTypes</key>
 			<array>
 				<string>public.json</string>
+				<string>public.geojson</string>
+				<string>public.ndjson</string>
+				<string>org.jsonlines.jsonl</string>
 			</array>
 			<key>QLSupportsSearchableItems</key>
 			<false/>

@@ -44,6 +44,8 @@ struct ViewerCommands: Commands {
                         get: { tree?.document?.saveFormat == format },
                         set: { if $0 { tree?.setSaveFormat(format) } }
                     ))
+                    // JSON Lines always saves one minified value per line.
+                    .disabled(tree?.document?.isJSONLines == true && format != .original)
                 }
                 Divider()
                 Toggle("Sort Keys Alphabetically", isOn: Binding(

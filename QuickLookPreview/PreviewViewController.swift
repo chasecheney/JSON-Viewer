@@ -37,19 +37,28 @@ final class PreviewViewController: NSViewController, QLPreviewingController {
         }
 
         // Parse off the main thread so Quick Look stays responsive on big files.
-        let result = await Task.detached(priority: .userInitiated) { () -> Result<JSONValue, Error> in
-            Result { try JSONParser.parse(data) }
+        let asLines = JSONFileTypes.isJSONLines(url)
+        // The flag says whether the file was read as JSON Lines.
+        let result = await Task.detached(priority: .userInitiated) { () -> Result<(JSONValue, Bool), Error> in
+            guard asLines else { return Result { (try JSONParser.parse(data), false) } }
+            let text = JSONText.decode(data)
+            let lines = Result { (try JSONLines.parse(text), true) }
+            // A .jsonl file holding one ordinary (e.g. pretty-printed) JSON document still previews.
+            if case .failure = lines, let value = try? JSONParser.parse(text) { return .success((value, false)) }
+            return lines
         }.value
 
         switch result {
-        case .success(let value):
+        case .success(let (value, isLines)):
             let outline = PreviewOutline(root: JSONNode(root: value))
             self.outline = outline
             add(outline.scrollView)
             // Wrapped rows were measured at the initial column width; re-measure once laid out.
             view.layoutSubtreeIfNeeded()
             outline.refreshRowHeights()
-            show(status: "\(value.nodeCount.formatted()) values · \(size)")
+            let lineCount = isLines ? value.childCount : nil
+            show(status: (lineCount.map { "JSON Lines · \($0.formatted()) lines · " } ?? "")
+                 + "\(value.nodeCount.formatted()) values · \(size)")
         case .failure(let error):
             let message = (error as? JSONParseError)?.errorDescription ?? error.localizedDescription
             show(banner: "Not valid JSON: \(message)", isError: true)

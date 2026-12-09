@@ -39,6 +39,35 @@ public enum JSONParser {
         }
     }
 
+    /// Parses JSON Lines / NDJSON: one JSON value per line, returned as an array in file order.
+    /// Blank lines are skipped. Errors report the line in the file, not within the value.
+    public static func parseLines(_ text: String) throws -> JSONValue {
+        try onLargeStack {
+            var text = text
+            return try text.withUTF8 { buffer in
+                var values: [JSONValue] = []
+                var lineNumber = 1
+                var start = 0
+                while start <= buffer.count {
+                    var end = start
+                    while end < buffer.count, buffer[end] != Byte.newline { end += 1 }
+                    let line = UnsafeBufferPointer(rebasing: buffer[start..<end])
+                    if line.contains(where: { $0 != 0x20 && $0 != 0x09 && $0 != 0x0D }) {
+                        var parser = Parser(buf: line)
+                        do {
+                            values.append(try parser.parseDocument())
+                        } catch let error as JSONParseError {
+                            throw JSONParseError(message: error.message, line: lineNumber, column: error.column)
+                        }
+                    }
+                    lineNumber += 1
+                    start = end + 1
+                }
+                return .array(values)
+            }
+        }
+    }
+
     private static func onLargeStack<T: Sendable>(_ body: @escaping @Sendable () throws -> T) throws -> T {
         let box = ResultBox<T>()
         let done = DispatchSemaphore(value: 0)

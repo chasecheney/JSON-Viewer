@@ -141,6 +141,10 @@ private struct StatusBar: View {
                 Text("Saves: \(document.saveFormat == .original ? "original format" : document.saveFormat.title.lowercased())\(document.sortKeysOnSave ? ", sorted keys" : "")")
                     .help("Change in File > Save Format")
             }
+            if document.isJSONLines {
+                Text("JSON Lines")
+                    .help("One JSON value per line. Shown as an array; saved one value per line.")
+            }
             Text(ByteCountFormatter.string(fromByteCount: Int64(document.originalData.count), countStyle: .file))
                 .help("Size of the file as opened")
         }

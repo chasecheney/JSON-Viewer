@@ -25,19 +25,23 @@ enum SaveFormat: String, CaseIterable, Identifiable, Sendable {
 enum JSONSnapshot: Sendable {
     case original(Data)
     case edited(JSONValue, JSONTextFormat, sortKeys: Bool)
+    /// JSON Lines: one minified value per line.
+    case editedLines(JSONValue, sortKeys: Bool)
 }
 
 /// An editable JSON file. Invalid JSON still opens (read-only), so the error can be shown in context.
 @MainActor
 @Observable
 final class JSONDocument: ReferenceFileDocument {
-    nonisolated static let readableContentTypes: [UTType] = [.json]
-    nonisolated static let writableContentTypes: [UTType] = [.json]
+    nonisolated static let readableContentTypes: [UTType] = JSONFileTypes.all
+    nonisolated static let writableContentTypes: [UTType] = JSONFileTypes.all
 
     nonisolated let originalData: Data
     nonisolated let originalText: String
     nonisolated let originalFormat: JSONTextFormat
     nonisolated let initialResult: Result<JSONValue, JSONParseError>
+    /// A .jsonl / .ndjson file: shown as an array with one item per line, saved one value per line.
+    nonisolated let isJSONLines: Bool
     /// What Save writes. Kept up to date on the main thread after every change, because
     /// SwiftUI asks for the snapshot on a background thread while AppKit blocks the main
     /// thread during saving, so it can't be built on demand.
@@ -58,6 +62,7 @@ final class JSONDocument: ReferenceFileDocument {
         originalText = text
         originalFormat = .standard
         initialResult = .success(.object([]))
+        isJSONLines = false
         latestSnapshot = OSAllocatedUnfairLock(initialState: .original(originalData))
     }
 
@@ -68,14 +73,30 @@ final class JSONDocument: ReferenceFileDocument {
         originalData = data
         originalText = JSONText.decode(data)
         originalFormat = JSONTextFormat.detect(in: originalText)
-        do {
-            initialResult = .success(try JSONParser.parse(originalText))
-        } catch let error as JSONParseError {
-            initialResult = .failure(error)
-        } catch {
-            initialResult = .failure(JSONParseError(message: error.localizedDescription, line: 1, column: 1))
-        }
+        let (result, lines) = Self.parse(originalText, asLines: JSONFileTypes.isJSONLines(configuration.contentType))
+        initialResult = result
+        isJSONLines = lines
         latestSnapshot = OSAllocatedUnfairLock(initialState: .original(data))
+    }
+
+    /// Parses JSON Lines files line by line. A .jsonl file that is really one ordinary JSON
+    /// document (e.g. pretty-printed) still opens, as plain JSON.
+    private nonisolated static func parse(_ text: String, asLines: Bool) -> (Result<JSONValue, JSONParseError>, lines: Bool) {
+        func attempt(_ body: () throws -> JSONValue) -> Result<JSONValue, JSONParseError> {
+            do {
+                return .success(try body())
+            } catch let error as JSONParseError {
+                return .failure(error)
+            } catch {
+                return .failure(JSONParseError(message: error.localizedDescription, line: 1, column: 1))
+            }
+        }
+        guard asLines else { return (attempt { try JSONParser.parse(text) }, false) }
+        let lines = attempt { try JSONLines.parse(text) }
+        if case .failure = lines, case .success(let value) = attempt({ try JSONParser.parse(text) }) {
+            return (.success(value), false)
+        }
+        return (lines, true)
     }
 
     var parseError: JSONParseError? {
@@ -110,7 +131,9 @@ final class JSONDocument: ReferenceFileDocument {
         guard hasChanges, let editor else { return originalText }
         let version = editor.version &+ changeCount << 32
         if let rawTextCache, rawTextCache.version == version { return rawTextCache.text }
-        let text = effectiveFormat.string(from: editor.root.value, sortKeys: sortKeysOnSave)
+        let text = isJSONLines
+            ? JSONLines.string(from: editor.root.value, sortKeys: sortKeysOnSave)
+            : effectiveFormat.string(from: editor.root.value, sortKeys: sortKeysOnSave)
         rawTextCache = (version, text)
         return text
     }
@@ -140,7 +163,9 @@ final class JSONDocument: ReferenceFileDocument {
     /// Call after every edit, undo or redo (cheap: unchanged subtrees are cached).
     func refreshSnapshot() {
         let snapshot: JSONSnapshot
-        if hasChanges, let editor {
+        if hasChanges, let editor, isJSONLines {
+            snapshot = .editedLines(editor.root.value, sortKeys: sortKeysOnSave)
+        } else if hasChanges, let editor {
             snapshot = .edited(editor.root.value, effectiveFormat, sortKeys: sortKeysOnSave)
         } else {
             snapshot = .original(originalData)
@@ -158,6 +183,8 @@ final class JSONDocument: ReferenceFileDocument {
             return FileWrapper(regularFileWithContents: data)
         case .edited(let value, let format, let sortKeys):
             return FileWrapper(regularFileWithContents: Data(format.string(from: value, sortKeys: sortKeys).utf8))
+        case .editedLines(let value, let sortKeys):
+            return FileWrapper(regularFileWithContents: Data(JSONLines.string(from: value, sortKeys: sortKeys).utf8))
         }
     }
 }
