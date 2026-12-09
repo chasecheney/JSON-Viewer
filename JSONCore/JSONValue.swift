@@ -38,6 +38,17 @@ public enum JSONValue: Sendable, Equatable {
         }
     }
 
+    /// The searchable text of a scalar (string contents, number text, `true`, `false`, `null`); nil for containers.
+    public var scalarText: String? {
+        switch self {
+        case .object, .array: nil
+        case .string(let s): s
+        case .number(let n): n
+        case .bool(let b): b ? "true" : "false"
+        case .null: "null"
+        }
+    }
+
     /// Total number of values in this tree, including this one.
     public var nodeCount: Int {
         switch self {

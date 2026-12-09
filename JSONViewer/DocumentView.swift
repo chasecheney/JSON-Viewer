@@ -14,13 +14,23 @@ struct DocumentView: View {
                 ZStack {
                     JSONOutlineView(controller: tree, wraps: wrapLongValues)
                     if tree.mode == .raw {
-                        RawTextView(text: document.text, wraps: wrapLongValues)
+                        RawTextView(text: document.text, wraps: wrapLongValues, focusOnAppear: true,
+                                    onCreate: { tree.rawTextView = $0 })
                             .background(Color(nsColor: .textBackgroundColor))
                     }
                 }
+                .searchable(text: $tree.searchText, isPresented: $tree.isSearchPresented,
+                            placement: .toolbar, prompt: "Search keys and values")
+                .searchScopes($tree.searchOptions.scope) {
+                    ForEach(JSONSearchOptions.Scope.allCases) { Text($0.title).tag($0) }
+                }
+                .onSubmit(of: .search) { tree.nextMatch() }
+                .onChange(of: tree.searchText) { tree.scheduleSearch() }
+                .onChange(of: tree.searchOptions) { tree.scheduleSearch() }
             case .failure(let error):
                 ParseErrorBanner(error: error)
-                RawTextView(text: document.text, wraps: wrapLongValues, highlight: (error.line, error.column))
+                RawTextView(text: document.text, wraps: wrapLongValues, highlight: (error.line, error.column),
+                            onCreate: { tree.rawTextView = $0 })
             }
             Divider()
             StatusBar(document: document, tree: tree)
@@ -46,6 +56,16 @@ struct DocumentView: View {
                     }
                     .help("Expand All (⌥⌘→)")
                     .disabled(!tree.canUseTree)
+                }
+
+                if case .success = document.result {
+                    Menu {
+                        Toggle("Match Case", isOn: $tree.searchOptions.caseSensitive)
+                        Toggle("Regular Expression", isOn: $tree.searchOptions.regularExpression)
+                    } label: {
+                        Label("Search Options", systemImage: "line.3.horizontal.decrease.circle")
+                    }
+                    .help("Search options: match case, regular expression")
                 }
 
                 Toggle(isOn: $wrapLongValues) {
@@ -88,6 +108,10 @@ private struct StatusBar: View {
 
     var body: some View {
         HStack(spacing: 12) {
+            if tree.hasSearch {
+                SearchStatus(tree: tree)
+                Divider().frame(height: 12)
+            }
             if let node = tree.selectedNode {
                 Text(node.path)
                     .font(.system(.callout, design: .monospaced))
@@ -106,5 +130,39 @@ private struct StatusBar: View {
         .foregroundStyle(.secondary)
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
+    }
+}
+
+private struct SearchStatus: View {
+    let tree: TreeController
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let error = tree.searchError {
+                Label(error, systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.red)
+            } else if tree.isSearching {
+                ProgressView().controlSize(.mini)
+                Text("Searching…")
+            } else if tree.matches.isEmpty {
+                Text("No matches")
+            } else {
+                // Arrows first so they don't shift as the count changes width.
+                Button { tree.previousMatch() } label: { Image(systemName: "chevron.up") }
+                    .help("Previous Match (⇧⌘G)")
+                Button { tree.nextMatch() } label: { Image(systemName: "chevron.down") }
+                    .help("Next Match (⌘G)")
+                Text(countText)
+                    .monospacedDigit()
+            }
+        }
+        .buttonStyle(.borderless)
+        .fixedSize()
+    }
+
+    private var countText: String {
+        let total = tree.matches.count.formatted() + (tree.resultsTruncated ? "+" : "")
+        guard let index = tree.currentMatchIndex else { return "\(total) matches" }
+        return "\((index + 1).formatted()) of \(total)"
     }
 }

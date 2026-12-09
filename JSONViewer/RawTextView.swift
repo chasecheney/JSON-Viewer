@@ -6,7 +6,11 @@ import SwiftUI
 struct RawTextView: NSViewRepresentable {
     let text: String
     var wraps = true
+    /// Give the text view keyboard focus when shown, so Find (⌘F) opens its find bar.
+    var focusOnAppear = false
     var highlight: (line: Int, column: Int)?
+    /// Hands the text view to its owner (used to route Find commands to it).
+    var onCreate: ((NSTextView) -> Void)?
 
     func makeNSView(context: Context) -> NSScrollView {
         let scroll = NSTextView.scrollableTextView()
@@ -21,6 +25,7 @@ struct RawTextView: NSViewRepresentable {
         textView.layoutManager?.allowsNonContiguousLayout = true
         textView.string = text
         Self.apply(wraps: wraps, to: textView, in: scroll)
+        onCreate?(textView)
 
         if let highlight {
             let range = Self.range(line: highlight.line, column: highlight.column, in: text)
@@ -30,6 +35,8 @@ struct RawTextView: NSViewRepresentable {
                 textView.showFindIndicator(for: range)
                 textView.window?.makeFirstResponder(textView)
             }
+        } else if focusOnAppear {
+            DispatchQueue.main.async { textView.window?.makeFirstResponder(textView) }
         }
         return scroll
     }

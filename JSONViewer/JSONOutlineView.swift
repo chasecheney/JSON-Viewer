@@ -163,31 +163,55 @@ struct JSONOutlineView: NSViewRepresentable {
             let cell = makeCell(in: outlineView, identifier: column.identifier)
             cell.wraps = column == .value && wraps
             let field = cell.field
+            let matcher = controller.activeMatcher
 
             switch column {
             case .key:
                 switch node.label {
                 case .root:
-                    field.stringValue = "root"
-                    field.textColor = .secondaryLabelColor
+                    setText(field, "root", color: .secondaryLabelColor)
                 case .key(let key):
-                    field.stringValue = key
-                    field.textColor = .labelColor
+                    let highlight = matcher?.options.searchesKeys == true ? matcher : nil
+                    setText(field, key, color: .labelColor, highlight: highlight)
                 case .index(let index):
-                    field.stringValue = String(index)
-                    field.textColor = .secondaryLabelColor
+                    setText(field, String(index), color: .secondaryLabelColor)
                 }
                 field.toolTip = node.path
             case .value:
-                field.stringValue = displayText(for: node)
-                field.textColor = Self.color(for: node.kind)
+                let highlight = matcher?.options.searchesValues == true && !node.isContainer ? matcher : nil
+                setText(field, displayText(for: node), color: Self.color(for: node.kind),
+                        highlight: highlight, wraps: cell.wraps)
                 field.toolTip = nil
             case .type:
-                field.stringValue = node.kind.displayName
-                field.textColor = .tertiaryLabelColor
+                setText(field, node.kind.displayName, color: .tertiaryLabelColor)
                 field.toolTip = nil
             }
             return cell
+        }
+
+        /// Sets plain text, or text with search matches marked like Xcode/Safari find results.
+        private func setText(_ field: NSTextField, _ text: String, color: NSColor,
+                             highlight matcher: JSONMatcher? = nil, wraps: Bool = false) {
+            let ranges = matcher?.ranges(in: text) ?? []
+            guard !ranges.isEmpty else {
+                field.stringValue = text
+                field.textColor = color
+                return
+            }
+            let paragraph = NSMutableParagraphStyle()
+            paragraph.lineBreakMode = wraps ? .byWordWrapping : .byTruncatingTail
+            let attributed = NSMutableAttributedString(string: text, attributes: [
+                .font: JSONCellView.font,
+                .foregroundColor: color,
+                .paragraphStyle: paragraph,
+            ])
+            for range in ranges {
+                attributed.addAttributes([
+                    .backgroundColor: NSColor.findHighlightColor,
+                    .foregroundColor: NSColor.black,
+                ], range: range)
+            }
+            field.attributedStringValue = attributed
         }
 
         func outlineView(_ outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat {

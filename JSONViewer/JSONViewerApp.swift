@@ -1,3 +1,4 @@
+import JSONCore
 import SwiftUI
 
 @main
@@ -17,6 +18,25 @@ struct ViewerCommands: Commands {
     @AppStorage(AppSettings.wrapLongValues) private var wrapLongValues = AppSettings.wrapLongValuesDefault
 
     var body: some Commands {
+        // Replaces the standard Find submenu so ⌘F / ⌘G drive the tree search,
+        // and pass through to the text view's find bar in Raw mode.
+        CommandGroup(replacing: .textEditing) {
+            Menu("Find") {
+                Button("Find…") { tree?.showFind() }
+                    .keyboardShortcut("f", modifiers: .command)
+                Button("Find Next") { tree?.findNext() }
+                    .keyboardShortcut("g", modifiers: .command)
+                Button("Find Previous") { tree?.findPrevious() }
+                    .keyboardShortcut("g", modifiers: [.command, .shift])
+                Divider()
+                Toggle("Match Case", isOn: searchOption(\.caseSensitive))
+                    .disabled(tree?.root == nil)
+                Toggle("Regular Expression", isOn: searchOption(\.regularExpression))
+                    .disabled(tree?.root == nil)
+            }
+            .disabled(tree == nil)
+        }
+
         CommandGroup(before: .toolbar) {
             Button("Show Tree") { tree?.mode = .tree }
                 .keyboardShortcut("1", modifiers: .command)
@@ -48,6 +68,15 @@ struct ViewerCommands: Commands {
 
             Divider()
         }
+    }
+}
+
+extension ViewerCommands {
+    private func searchOption(_ keyPath: WritableKeyPath<JSONSearchOptions, Bool>) -> Binding<Bool> {
+        Binding(
+            get: { tree?.searchOptions[keyPath: keyPath] ?? false },
+            set: { tree?.searchOptions[keyPath: keyPath] = $0 }
+        )
     }
 }
 
