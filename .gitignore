@@ -7,3 +7,6 @@ DerivedData/
 
 # Claude Code project instructions (kept local)
 CLAUDE.md
+
+# Exported builds for distribution (kept local)
+Distribution/
