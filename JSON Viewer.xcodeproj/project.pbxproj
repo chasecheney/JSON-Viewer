@@ -507,7 +507,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = QuickLookPreview/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "JSON Viewer Preview";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 ChaseCheney LLC";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).QuickLookPreview";
 				PRODUCT_MODULE_NAME = QuickLookPreview;
@@ -526,7 +526,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = QuickLookPreview/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "JSON Viewer Preview";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 ChaseCheney LLC";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).QuickLookPreview";
 				PRODUCT_MODULE_NAME = QuickLookPreview;
@@ -586,7 +586,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = JSONViewer/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 ChaseCheney LLC";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -624,7 +624,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = JSONViewer/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Thomas Cheney";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 ChaseCheney LLC";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
